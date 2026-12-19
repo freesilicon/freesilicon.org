@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const IGNORE_DIRS = new Set(["node_modules", "dist", ".git", ".astro", ".wrangler"]);
+const IGNORE_DIRS = new Set(["node_modules", "dist", ".git", ".astro", ".wrangler", ".grilltrack"]);
 const EXTS = new Set([".astro", ".ts", ".mjs", ".js", ".css", ".json", ".jsonc", ".md", ".txt", ".html"]);
 const FIREWALL = /saari-co|omamobile|freesilicon-twin|cp-1|aiworker-01|spark-1|spark-2|kodiak|mustang|rango|yogi|malibu|santafe|laguna|rea-lab|\/Users\/|bobbybones/i;
 

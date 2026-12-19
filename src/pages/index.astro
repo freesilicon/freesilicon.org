@@ -1,0 +1,213 @@
+---
+import PortalLayout from "../layouts/PortalLayout.astro";
+
+const toc = [
+  { id: "thesis", label: "00 · Thesis" },
+  { id: "architecture", label: "01 · Architecture" },
+  { id: "repositories", label: "02 · Repositories" },
+  { id: "hardware", label: "03 · Hardware" },
+  { id: "clean-room", label: "04 · Clean-Room" },
+  { id: "pilots", label: "05 · Pilots" },
+];
+---
+<PortalLayout
+  title="FreeSilicon — Clean-Room Open Silicon Infrastructure"
+  description="Permissionless clean-room GPU drivers, bare-metal TPU/NPU runtimes, zero-copy heterogeneous schedulers, and distro-agnostic mainline Linux enablement."
+  activeRoute="home"
+  toc={toc}
+>
+  <section class="sheet" id="thesis">
+    <div class="eyebrow">Clean-Room Open Silicon Infrastructure</div>
+    <h1>Permissionless open software for non-NVIDIA silicon.</h1>
+    <p class="lead">
+      FreeSilicon builds clean-room GPU drivers, bare-metal TPU and NPU runtimes, zero-copy heterogeneous schedulers, and distro-agnostic mainline Linux enablement—eliminating proprietary vendor SDK walls across mobile, edge, robotics, and cloud hardware.
+    </p>
+    <div class="actions">
+      <a href="#repositories" class="btn-primary">Explore the Open Stack</a>
+      <a href="https://github.com/freesilicon/.github/blob/main/VISION.md" class="btn-secondary">Read Vision</a>
+      <a href="/pilots" class="quiet-link">Commercial Pilots &#8594;</a>
+    </div>
+  </section>
+
+  <section class="sheet" id="architecture">
+    <div class="sec-head">
+      <h2>System Architecture</h2>
+      <span class="sec-sub">Unified-memory zero-copy execution from application to kernel</span>
+    </div>
+    <div class="stack" role="region" aria-label="FreeSilicon execution stack">
+      <div class="layer">
+        <div class="layer-name">01 · Applications</div>
+        <div class="layer-body">
+          <strong>llama.cpp / ggml</strong> &middot; Robotics VLA pipelines &middot; Vulkan compute &amp; 3D &middot; Local agents
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-name">02 · Zero-Copy Scheduler</div>
+        <div class="layer-body">
+          <strong>freesilicon/freesched</strong> &mdash; C11 <span class="mono">DMA-BUF</span> / <span class="mono">AHardwareBuffer</span> + <span class="mono">sync_file</span> orchestration with upfront alignment, tiling, and coherency reconciliation (<span class="mono" style="color:var(--accent);font-weight:600;">0 B</span> host copies).
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-name">03 · Accelerators &amp; ISA</div>
+        <div class="acc-grid">
+          <div class="acc-node">
+            <strong>Volcanic GPU</strong>
+            <span class="mono">freepvr + mesa</span>
+            <span>Shader ISA &amp; Vulkan</span>
+          </div>
+          <div class="acc-node">
+            <strong>EdgeTPU</strong>
+            <span class="mono">freetpu</span>
+            <span>Bare-metal VLIW</span>
+          </div>
+          <div class="acc-node">
+            <strong>Cloud TPU</strong>
+            <span class="mono">freetpu-cloud</span>
+            <span>VFIO &amp; PJRT</span>
+          </div>
+          <div class="acc-node">
+            <strong>Snapdragon &amp; CPU</strong>
+            <span>FreeHexagon + Adreno + ARMv9 SME2/NEON</span>
+          </div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-name">04 · Kernel &amp; Proof</div>
+        <div class="layer-body">
+          <strong>freesilicon/linux</strong> (distro-agnostic mainline SoC enablement, DRM, memory-fabric OPP, DMA-fence bridges) &middot; <strong>phone-lab</strong> (physical hardware leasing &amp; fault-capture verification).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="repositories">
+    <div class="sec-head">
+      <h2>Public Repositories</h2>
+      <span class="sec-sub">Six open-source repositories · zero proprietary blobs</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:24%">Repository</th>
+          <th style="width:13%">Layer</th>
+          <th style="width:12%">License</th>
+          <th style="width:51%">Scope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="r-name"><a href="https://github.com/freesilicon/freesched">freesilicon/freesched</a></td>
+          <td class="r-layer r-meta">Scheduler</td>
+          <td class="r-lic r-meta">Apache-2.0</td>
+          <td>Cross-vendor C11 zero-copy <span class="mono">DMA-BUF</span>/<span class="mono">AHardwareBuffer</span> runtime &amp; <span class="mono">ggml</span> scheduler across Google Tensor and Qualcomm Snapdragon; Play-compliant 16 KiB-aligned Android AAR (<span class="mono">#71</span>).</td>
+        </tr>
+        <tr>
+          <td class="r-name"><a href="https://github.com/freesilicon/mesa">freesilicon/mesa</a></td>
+          <td class="r-layer r-meta">GPU Driver</td>
+          <td class="r-lic r-meta">MIT</td>
+          <td>Clean-room Mesa fork for PowerVR Volcanic GPUs supporting Vulkan compute and 3D/Zink across unrooted Android LL-NDK <span class="mono">.so</span> and mainline Linux.</td>
+        </tr>
+        <tr>
+          <td class="r-name"><a href="https://github.com/freesilicon/freepvr">freesilicon/freepvr</a></td>
+          <td class="r-layer r-meta">GPU Specs</td>
+          <td class="r-lic r-meta">Apache-2.0</td>
+          <td>Clean-room PowerVR Volcanic shader ISA (FreeUSC), command-stream specs (FreeCS), offline validators, and differential SPIR-V probes.</td>
+        </tr>
+        <tr>
+          <td class="r-name"><a href="https://github.com/freesilicon/freetpu">freesilicon/freetpu</a></td>
+          <td class="r-layer r-meta">EdgeTPU</td>
+          <td class="r-lic r-meta">Apache-2.0</td>
+          <td>Bare-metal EdgeTPU C11/C++17 runtime (<span class="mono">libopenbuenos</span>), FreeTile VLIW synthesizer, ISA specs, and <span class="mono">llama.cpp</span> <span class="mono">EDGETPU</span> backend (<span class="mono">RFC #33715</span>).</td>
+        </tr>
+        <tr>
+          <td class="r-name"><a href="https://github.com/freesilicon/freetpu-cloud">freesilicon/freetpu-cloud</a></td>
+          <td class="r-layer r-meta">Cloud TPU</td>
+          <td class="r-lic r-meta">Apache-2.0</td>
+          <td>Cloud TPU (<span class="mono">v5e/v6e/tpu7x</span>) <span class="mono">/dev/vfio/*</span> runtime, PJRT/StableHLO <span class="mono">llama.cpp</span> backend, FreeTile Mosaic emitter, Prometheus <span class="mono">tpu-exporter</span>, CNCF CDI passthrough, and serving router.</td>
+        </tr>
+        <tr>
+          <td class="r-name"><a href="https://github.com/freesilicon/linux">freesilicon/linux</a></td>
+          <td class="r-layer r-meta">Kernel</td>
+          <td class="r-lic r-meta">GPL-2.0</td>
+          <td>Distro-agnostic mainline Linux kernel for Tensor SoC enablement: PowerVR Volcanic DRM, 3-bus memory-fabric OPP, EdgeTPU, and zero-copy DMA-fence bridges.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="eco-note">
+      Ecosystem: <a href="https://github.com/saariuslystoned/phone-lab" class="mono">saariuslystoned/phone-lab</a> (open-source physical phone leasing &amp; automated verification) &middot; <a href="https://huggingface.co/freesilicon" class="mono">huggingface.co/freesilicon</a> (compact open-weight showcase models).
+    </p>
+  </section>
+
+  <section class="sheet" id="hardware">
+    <div class="sec-head">
+      <h2>Current Hardware Support &amp; Verified Receipts</h2>
+      <span class="sec-sub">Living targets brought up today · growing over time</span>
+    </div>
+    <div class="hw-grid">
+      <div class="hw-col">
+        <h3>Google Tensor G5 / G6</h3>
+        <p>Pixel 10 &amp; Pixel 11 unrooted and mainline Linux bring-up across PowerVR Volcanic and direct EdgeTPU execution.</p>
+        <p class="mono">FreePVR: 2.59&times; indirect draws (5.12 vs 13.25 ms, mesa#83), 1.93&times; opaque LESS (#86), 1.53&times; K16 3D (#77), 0 faults. Pixel 10: 15.12 t/s llama.cpp Vulkan decode. FreeTPU: 1,200/1,200 W8A16 pass (58.66 GOPS, 0 CPU fallbacks, freetpu#75).</p>
+      </div>
+      <div class="hw-col">
+        <h3>Qualcomm Snapdragon</h3>
+        <p>Snapdragon 8 Elite Gen 5, IQ-9075, and VENTUNO Q zero-copy Adreno &harr; Hexagon HMX execution without QNN/QAIRT.</p>
+        <p class="mono">8 Elite Gen 5 (uid=2000): 1,170 FPS / 23.19 TFLOPS FP16 HMX, 112&times; less DSP copy. IQ-9075 &amp; VENTUNO Q: 163 FPS 3-arm heterogeneous VLA / 11.95 TFLOPS Dual-HTP (freesilicon/freesched).</p>
+      </div>
+      <div class="hw-col">
+        <h3>Cloud TPU Slices</h3>
+        <p>Clean-room bare-metal VFIO runtime, PJRT/StableHLO inference overlay, telemetry, and container passthrough.</p>
+        <p class="mono">v5e / v6e / tpu7x: libopentpu, ggml-cloudtpu, Prometheus tpu-exporter, CNCF CDI v0.6.0, serving router (freesilicon/freetpu-cloud).</p>
+      </div>
+    </div>
+    <p class="note">
+      <strong>Hardware-specific note:</strong> Measured results apply only to the named hardware and linked public proof packets, not generic guarantees for untested silicon.
+    </p>
+  </section>
+
+  <section class="sheet" id="clean-room">
+    <div class="sec-head">
+      <h2>Clean-Room Standard &amp; Quickstart</h2>
+      <span class="sec-sub">Verify offline on macOS or Linux in under a minute</span>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <strong>Zero Vendor Blobs</strong>
+        <span>Original source, open ISA specs, and zero proprietary runtime <span class="mono">.so</span> dependencies.</span>
+      </div>
+      <div class="pillar">
+        <strong>Offline Host Verification</strong>
+        <span>Every stack ships host-mock tests and automated clean-room CI boundary audits.</span>
+      </div>
+      <div class="pillar">
+        <strong>Upstream-Ready</strong>
+        <span>Standalone repos structured cleanly for Mesa, Linux DRM, and <span class="mono">llama.cpp</span> adoption.</span>
+      </div>
+      <div class="pillar">
+        <strong>Silicon-Verified Receipts</strong>
+        <span>Headline benchmarks link directly to reproducible proofs and fault-free hardware runs.</span>
+      </div>
+    </div>
+
+    <div class="code-strip">
+      <div class="code-hdr">
+        <span>bash &middot; offline host-mock verify</span>
+        <button type="button" class="copy-btn" data-copy-target="qs-cmd">Copy</button>
+      </div>
+      <pre><code id="qs-cmd"><span class="cmt"># Build &amp; verify FreeSched offline (zero hardware required)</span>
+git clone https://github.com/freesilicon/freesched.git
+cd freesched
+make verify</code></pre>
+    </div>
+  </section>
+
+  <section class="sheet" id="pilots">
+    <div class="pilots-row">
+      <div>
+        <h3>Commercial Diagnostics &amp; Fixed-Scope Pilots</h3>
+        <p>For OEM, robotics, and edge-AI teams needing reproducible silicon baselines or userspace optimization on specific target hardware. Capacity capped at 1 concurrent pilot slot.</p>
+      </div>
+      <a href="/pilots" class="pilot-cta">View Pilot Terms (/pilots) &#8594;</a>
+    </div>
+  </section>
+</PortalLayout>

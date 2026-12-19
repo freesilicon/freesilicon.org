@@ -1,0 +1,20 @@
+---
+import PortalLayout from "../layouts/PortalLayout.astro";
+const toc = [{ id: "missing", label: "404 · Not Found" }];
+---
+<PortalLayout
+  title="Not Found — FreeSilicon"
+  description="The requested page could not be found."
+  activeRoute="home"
+  toc={toc}
+>
+  <section class="sheet" id="missing">
+    <div class="eyebrow">HTTP 404</div>
+    <h1>Page not found.</h1>
+    <p class="lead">That route does not exist on freesilicon.org. Return to the open stack overview or review fixed-scope pilot terms.</p>
+    <div class="actions">
+      <a href="/" class="btn-primary">Open Stack Overview</a>
+      <a href="/pilots" class="btn-secondary">Pilots &amp; Diagnostics</a>
+    </div>
+  </section>
+</PortalLayout>

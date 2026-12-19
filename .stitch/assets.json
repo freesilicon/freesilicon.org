@@ -1,0 +1,32 @@
+{
+  "schema_version": "emdash-stitch-brand-assets/v1",
+  "assets": [
+    {
+      "id": "site-logo",
+      "role": "logo",
+      "slot": "site-logo",
+      "path": "public/brand/freesilicon-mark.png",
+      "url": "https://freesilicon.org/brand/freesilicon-mark.png",
+      "sha256": "e5ed79019ac2c3b6d744e34d4bcf6ec324d5bba90ce2ca8509e4c7619ba97b0e",
+      "required": true
+    },
+    {
+      "id": "avatar-512",
+      "role": "favicon",
+      "slot": "avatar-512",
+      "path": "public/brand/freesilicon-mark-512.png",
+      "url": "https://freesilicon.org/brand/freesilicon-mark-512.png",
+      "sha256": "2477c68bdc8b0b10ea9bf63ff1c7606edf36d6afa9cde697cb956fdf1dfcaed8",
+      "required": true
+    },
+    {
+      "id": "og-1024",
+      "role": "brand_image",
+      "slot": "og-1024",
+      "path": "public/brand/freesilicon-mark-1024.png",
+      "url": "https://freesilicon.org/brand/freesilicon-mark-1024.png",
+      "sha256": "e09490d3f5475f83f5a0c5aedcada067269e8184d40e4ab5826926c0f4d77e13",
+      "required": true
+    }
+  ]
+}

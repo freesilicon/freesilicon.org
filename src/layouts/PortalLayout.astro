@@ -1,0 +1,236 @@
+---
+import "../styles/tokens.css";
+import "../styles/theme.css";
+import "../styles/site.css";
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  activeRoute: "home" | "pilots";
+  toc: TocItem[];
+}
+
+const { title, description, activeRoute, toc } = Astro.props;
+const firstItem = toc[0] ?? { id: "top", label: "Overview" };
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesilicon.org").toString();
+---
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/brand/freesilicon-mark-512.png" />
+    <link rel="apple-touch-icon" href="/brand/freesilicon-mark-512.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://freesilicon.org/brand/freesilicon-mark-1024.png" />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("fs-theme");
+          if (saved === "light" || saved === "dark" || saved === "system") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a href="/" class="brand-lockup" data-brand-slot="site-logo">
+          <img
+            src="/brand/freesilicon-mark.png"
+            alt=""
+            width="24"
+            height="24"
+            class="brand-mark"
+          />
+          <span class="wordmark">FreeSilicon</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/" class={activeRoute === "home" ? "top-active hide-mob" : "hide-mob"}>Overview</a>
+          <a href="/pilots" class={activeRoute === "pilots" ? "top-active" : ""}>Pilots</a>
+          <a href="https://github.com/freesilicon" class="top-gh">GitHub</a>
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle"
+            aria-label="Color theme: system. Click to cycle light, dark, and system."
+          >
+            Theme: Auto
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="mob-toc" id="mob-toc">
+      <button
+        type="button"
+        class="mob-toc-btn"
+        id="mob-toc-toggle"
+        aria-expanded="false"
+        aria-controls="mob-toc-drawer"
+      >
+        <span class="mob-toc-left">
+          <span class="mob-toc-kicker">On this page</span>
+          <span class="mob-toc-cur" id="mob-toc-cur">{firstItem.label}</span>
+        </span>
+        <span class="mob-toc-chev" id="mob-toc-chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="mob-toc-drawer" id="mob-toc-drawer" hidden>
+        {toc.map((item, i) => (
+          <a href={`#${item.id}`} data-toc-link={item.id} class={i === 0 ? "active" : ""}>
+            {item.label}
+          </a>
+        ))}
+        <div class="mob-toc-ext">
+          <a href="https://github.com/freesilicon/.github/blob/main/VISION.md">VISION.md &#8594;</a>
+          <a href="https://github.com/saariuslystoned/phone-lab">phone-lab</a>
+          <a href="https://huggingface.co/freesilicon">Hugging Face</a>
+          <a href="/FreeSilicon_Pilot_OnePager.pdf">1-Page PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="portal">
+      <aside class="left-rail" aria-label="Table of contents">
+        <div class="rail-label">Contents</div>
+        <nav class="rail-nav">
+          {toc.map((item, i) => (
+            <a href={`#${item.id}`} data-toc-link={item.id} class={i === 0 ? "active" : ""}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="rail-links">
+          <div class="rail-label" style="margin-bottom:4px;">Quick Links</div>
+          <a class="primary-link" href="https://github.com/freesilicon/.github/blob/main/VISION.md">VISION.md &#8594;</a>
+          <a href="https://github.com/saariuslystoned/phone-lab">saariuslystoned/phone-lab</a>
+          <a href="https://huggingface.co/freesilicon">huggingface.co/freesilicon</a>
+          <a href="/FreeSilicon_Pilot_OnePager.pdf">1-Page Datasheet (PDF)</a>
+        </div>
+      </aside>
+
+      <main>
+        <slot />
+      </main>
+    </div>
+
+    <footer>
+      <div class="foot-in">
+        <span>Operated by Ryan Saari &mdash; bootstrapped ~$10M DTC &amp; wholesale operator (2017&ndash;2026) turned clean-room systems builder.</span>
+        <span class="foot-links">
+          <a href="https://github.com/freesilicon" style="color:inherit;">github.com/freesilicon</a> &middot;
+          <a href="https://huggingface.co/freesilicon" style="color:inherit;">huggingface.co/freesilicon</a> &middot;
+          <a href="mailto:ryan@smokyproduct.co" style="color:inherit;">ryan@smokyproduct.co</a>
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        // Theme switcher (system -> light -> dark -> system)
+        const labels = { system: "Auto", light: "Light", dark: "Dark" };
+        const order = ["system", "light", "dark"];
+        const btn = document.getElementById("theme-toggle");
+        function applyTheme(next) {
+          document.documentElement.setAttribute("data-theme", next);
+          if (btn) {
+            btn.textContent = "Theme: " + labels[next];
+            btn.setAttribute(
+              "aria-label",
+              "Color theme: " + next + ". Click to cycle light, dark, and system."
+            );
+          }
+        }
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(order.includes(cur) ? cur : "system");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const now = document.documentElement.getAttribute("data-theme") || "system";
+            const next = order[(order.indexOf(now) + 1) % order.length];
+            applyTheme(next);
+            try {
+              localStorage.setItem("fs-theme", next);
+            } catch {}
+          });
+        }
+
+        // M1 mobile TOC toggle + auto-close on link tap
+        const toggle = document.getElementById("mob-toc-toggle");
+        const drawer = document.getElementById("mob-toc-drawer");
+        const chev = document.getElementById("mob-toc-chev");
+        const curLabel = document.getElementById("mob-toc-cur");
+        function setDrawer(open) {
+          if (!drawer || !toggle || !chev) return;
+          drawer.hidden = !open;
+          toggle.setAttribute("aria-expanded", String(open));
+          chev.innerHTML = open ? "&#9652;" : "&#9662;";
+        }
+        if (toggle && drawer) {
+          toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+          drawer.querySelectorAll("a[data-toc-link]").forEach((a) => {
+            a.addEventListener("click", () => setDrawer(false));
+          });
+        }
+
+        // Scroll-spy active section tracking across desktop rail & mobile bar
+        const sections = Array.from(document.querySelectorAll("main > section[id]"));
+        const tocLinks = Array.from(document.querySelectorAll("a[data-toc-link]"));
+        function setActive(id) {
+          tocLinks.forEach((a) => {
+            const match = a.getAttribute("data-toc-link") === id;
+            a.classList.toggle("active", match);
+            if (match && curLabel && a.textContent) {
+              curLabel.textContent = a.textContent.trim();
+            }
+          });
+        }
+        if ("IntersectionObserver" in window && sections.length > 0) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((e) => e.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              if (visible[0]) setActive(visible[0].target.id);
+            },
+            { rootMargin: "-110px 0px -60% 0px", threshold: 0 }
+          );
+          sections.forEach((s) => obs.observe(s));
+        }
+
+        // C1 copy buttons
+        document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
+          copyBtn.addEventListener("click", async () => {
+            const targetId = copyBtn.getAttribute("data-copy-target");
+            const el = targetId ? document.getElementById(targetId) : null;
+            if (!el) return;
+            const raw = (el.textContent || "").trim();
+            const original = copyBtn.textContent;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(raw);
+              }
+            } catch {}
+            copyBtn.textContent = "Copied";
+            setTimeout(() => {
+              copyBtn.textContent = original;
+            }, 1600);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

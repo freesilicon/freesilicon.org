@@ -1,0 +1,147 @@
+---
+import PortalLayout from "../layouts/PortalLayout.astro";
+
+const toc = [
+  { id: "overview", label: "00 · Overview" },
+  { id: "pricing", label: "01 · Pricing Ladder" },
+  { id: "gate", label: "02 · Acceptance Gate" },
+  { id: "boundaries", label: "03 · Hardware & Access" },
+  { id: "ip", label: "04 · IP & Isolation" },
+  { id: "intake", label: "05 · Scope Intake" },
+];
+---
+<PortalLayout
+  title="Pilots & Diagnostics — FreeSilicon"
+  description="Fixed-scope edge-silicon optimization diagnostics and 3-week pilots with countersigned hardware acceptance gates."
+  activeRoute="pilots"
+  toc={toc}
+>
+  <section class="sheet" id="overview">
+    <div class="eyebrow">Commercial Engagements · 1 Concurrent Pilot Slot</div>
+    <h1>Fixed-scope edge-silicon diagnostics &amp; pilots.</h1>
+    <p class="lead">
+      Bring one workload, one target device, and one measurable bottleneck. We establish reproducible silicon baselines, eliminate vendor-delegate guesswork, and tie pilot outcome fees to a countersigned hardware acceptance test.
+    </p>
+    <div class="actions">
+      <a href="#intake" class="btn-primary">Start Diagnostic Scope</a>
+      <a href="/FreeSilicon_Pilot_OnePager.pdf" class="btn-secondary">Download 1-Page Datasheet (PDF)</a>
+      <a href="/" class="quiet-link">&#8592; Open Stack Overview</a>
+    </div>
+  </section>
+
+  <section class="sheet" id="pricing">
+    <div class="sec-head">
+      <h2>Engagement Ladder &amp; Pricing</h2>
+      <span class="sec-sub">Fixed scope · zero Buyer #1 discounts · 1 concurrent pilot cap</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:23%">Engagement</th>
+          <th style="width:27%">Fee &amp; Payment Terms</th>
+          <th style="width:50%">Fixed Scope &amp; Deliverable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="r-lead">5-Day Diagnostic<small>Standard Entry</small></td>
+          <td><strong class="mono">$5,000</strong> prepaid (Net 0)<br>100% credited to pilot (30 days)</td>
+          <td>1 target, 1 workload, 1 metric. Delivers reproducible baseline, bottleneck attribution, replay scripts, ranked fix plan, and go/no-go decision. Clean exit if infeasible.</td>
+        </tr>
+        <tr>
+          <td class="r-lead">3-Week Pilot<small>1 concurrent slot</small></td>
+          <td><strong class="mono">$30,000</strong> total<br><span class="mono">$5k</span> diag + <span class="mono">$12.5k</span> kickoff (Net 0)<br>+ <span class="mono">$12.5k</span> outcome (Net 7)</td>
+          <td>Countersigned hardware acceptance manifest. Outcome fee (<strong class="mono">$12,500</strong>) is due only if the acceptance gate passes; missed or inconclusive gate waives only that fee.</td>
+        </tr>
+        <tr>
+          <td class="r-lead">Annual QPR Retainer<small>Optional Post-Pilot</small></td>
+          <td><strong class="mono">$50k</strong> (1) &middot; <strong class="mono">$100k</strong> (3)<br><strong class="mono">$150k/yr</strong> (5) &middot; Quarterly prepay</td>
+          <td>1 workload per target. Quarterly platform-release regression testing and triage reports; remediation work quoted separately.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">
+      <strong>Fast-track options when justified:</strong> <span class="mono">$2,500</span> prepaid 2-day triage (existing/remote access or traces; credited within 7 days, capped at $5k total pilot credit) &middot; <span class="mono">$12,500/wk</span> prepaid urgent unblock sprint (max 2 weeks, 1 named userspace blocker, best-effort, no guaranteed fix).
+    </p>
+  </section>
+
+  <section class="sheet" id="gate">
+    <div class="sec-head">
+      <h2>Default Pilot Acceptance Gate</h2>
+      <span class="sec-sub">Countersigned before kickoff · objective hardware oracle</span>
+    </div>
+    <div class="gate-metrics">
+      <div class="gate-cell">
+        <div class="gate-val">&ge; 15%</div>
+        <div class="gate-lbl">Lower median latency vs baseline</div>
+      </div>
+      <div class="gate-cell">
+        <div class="gate-val">30 blocks</div>
+        <div class="gate-lbl">Paired hardware benchmark runs</div>
+      </div>
+      <div class="gate-cell">
+        <div class="gate-val">&le; 5%</div>
+        <div class="gate-lbl">Maximum p99 regression ceiling</div>
+      </div>
+      <div class="gate-cell">
+        <div class="gate-val">0 faults</div>
+        <div class="gate-lbl">New GPU/MMU/runtime faults</div>
+      </div>
+    </div>
+    <p class="note">
+      Correctness parity must be maintained against the agreed reference output. If the gate misses or lands inconclusive, only the <strong class="mono">$12,500</strong> outcome fee is waived.
+    </p>
+  </section>
+
+  <section class="sheet" id="boundaries">
+    <div class="sec-head">
+      <h2>Hardware, Payment Rails &amp; Access Boundary</h2>
+      <span class="sec-sub">Clear operating limits before artifacts change hands</span>
+    </div>
+    <ul class="spec-ul">
+      <li><strong>Payment rails:</strong> Wire / ACH primary (cleared funds reserve capacity). Stripe Payment Link fallback up to <span class="mono">$5,000</span> at identical price (seller absorbs fees).</li>
+      <li><strong>Customer-supplied hardware:</strong> For boards not already on bench (e.g., QCS6490, QRB5165, IQ-9075, MediaTek), Buyer supplies functional devkits &amp; shipping (or prepays landed cost) and retains ownership; agreed remote access may substitute.</li>
+      <li><strong>Unrooted vs. OEM scope:</strong> Stock Android scope is strictly userspace (Vulkan/compute, delegates, <span class="mono">freesched</span> hints, quantization). Rooted, kernel, firmware, or bare-metal NPU work requires separate signed OEM authorization.</li>
+    </ul>
+  </section>
+
+  <section class="sheet" id="ip">
+    <div class="sec-head">
+      <h2>IP, Licensing &amp; Data Isolation</h2>
+      <span class="sec-sub">Permissive open core · isolated customer artifacts</span>
+    </div>
+    <ul class="spec-ul">
+      <li><strong>Open-source licenses:</strong> Public <span class="mono">FreeTPU</span> and <span class="mono">FreeSched</span> runtimes are <strong>Apache-2.0</strong>; <span class="mono">FreePVR</span> Mesa changes are <strong>MIT</strong>; mainline kernel work is <strong>GPL-2.0</strong>. Third-party licenses govern their components.</li>
+      <li><strong>Customer rights:</strong> Buyer retains all weights, data, and prompts, plus perpetual worldwide royalty-free deployment rights to delivered packs upon payment of undisputed fees (excluding any waived outcome fee). FreeSilicon retains private tooling &amp; clean-room benchmarks.</li>
+      <li><strong>Isolation &amp; deletion:</strong> Strict mutual NDA, owner-only per-customer storage outside all git repos, and a written <strong>30-day post-closeout deletion receipt</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="sheet" id="intake">
+    <div class="sec-head">
+      <h2>Request a Diagnostic Scope</h2>
+      <span class="sec-sub">Send non-sensitive specs first · no keys or model weights</span>
+    </div>
+    <div class="code-strip" style="margin-bottom:18px;">
+      <div class="code-hdr">
+        <span>email template &middot; ryan@smokyproduct.co</span>
+        <button type="button" class="copy-btn" data-copy-target="intake-tpl">Copy</button>
+      </div>
+      <pre><code id="intake-tpl">Subject: FreeSilicon Diagnostic Scope
+
+1. Target device / SoC &amp; OS build:
+2. Non-sensitive workload description + current baseline:
+3. Primary metric &amp; target improvement:
+4. Access type (unrooted stock / remote / authorized OEM):</code></pre>
+    </div>
+    <div class="actions">
+      <a
+        href="mailto:ryan@smokyproduct.co?subject=FreeSilicon%20Diagnostic%20Scope"
+        class="btn-primary"
+      >
+        Email ryan@smokyproduct.co
+      </a>
+      <a href="/FreeSilicon_Pilot_OnePager.pdf" class="btn-secondary">Download 1-Page PDF</a>
+    </div>
+  </section>
+</PortalLayout>

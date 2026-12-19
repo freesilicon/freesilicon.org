@@ -1,0 +1,34 @@
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f5f7, #0d1117);
+    --sheet: light-dark(#ffffff, #151b23);
+    --tonal: light-dark(#f4f6f9, #1c232e);
+    --rule: light-dark(#dfe3ea, #2a3340);
+    --rule-strong: light-dark(#16181d, #8b97a8);
+    --ink: light-dark(#16181d, #e6edf3);
+    --muted: light-dark(#4e5563, #9aa4b2);
+    --accent: light-dark(#0f62fe, #69a7ff);
+    --accent-bg: light-dark(#edf5ff, #16263d);
+    --on-accent: light-dark(#ffffff, #0d1117);
+    --code-bg: light-dark(#f4f6f9, #1c232e);
+    --code-hdr: light-dark(#ebeef3, #232c39);
+    --code-ink: light-dark(#16181d, #e6edf3);
+    --code-cmt: light-dark(#525a68, #9aa4b2);
+    --shadow-drawer: light-dark(0 12px 28px rgba(22, 24, 29, 0.10), 0 12px 28px rgba(0, 0, 0, 0.45));
+    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  :root[data-theme="system"] {
+    color-scheme: light dark;
+  }
+}

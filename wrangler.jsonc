@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "freesilicon-org-preview",
+  "account_id": "cddb32366789cab1bdf4c25584dc1920",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    "BUILD_COMMIT": "dev"
+  },
+  "env": {
+    "production": {
+      "name": "freesilicon-org",
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": {
+        "BUILD_COMMIT": "dev"
+      },
+      "routes": [
+        { "pattern": "freesilicon.org", "custom_domain": true },
+        { "pattern": "www.freesilicon.org", "custom_domain": true }
+      ]
+    }
+  }
+}

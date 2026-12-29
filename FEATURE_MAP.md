@@ -4,8 +4,8 @@
 
 | Route | Source | Purpose |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Full-stack open silicon infrastructure overview (`00 · Thesis` – `05 · Pilots`) |
-| `/pilots` | `src/pages/pilots.astro` | Fixed-scope diagnostics & 3-week pilots, acceptance gate, boundaries, IP/isolation, intake template |
+| `/` | `src/pages/index.astro` | Full-stack open silicon infrastructure overview (`00 · Thesis` – `07 · Pilots`, including Pixel 11 SME2 proof and Android stack) |
+| `/pilots` | `src/pages/pilots.astro` | 5-Day Android Silicon & Vulkan Diagnostic, fixed-scope 3-week & 6-week SDK/runtime integration pilots, acceptance gate, boundaries, IP/isolation, intake template |
 | `/FreeSilicon_Pilot_OnePager.pdf` | `public/FreeSilicon_Pilot_OnePager.pdf` | S4-aligned 1-page US Letter commercial datasheet |
 | `/404` | `src/pages/404.astro` | Styled 404 fallback linking back to `/` and `/pilots` |
 

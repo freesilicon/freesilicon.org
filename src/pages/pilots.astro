@@ -3,16 +3,17 @@ import PortalLayout from "../layouts/PortalLayout.astro";
 
 const toc = [
   { id: "overview", label: "00 · Overview" },
-  { id: "pricing", label: "01 · Pricing Ladder" },
-  { id: "gate", label: "02 · Acceptance Gate" },
-  { id: "boundaries", label: "03 · Hardware & Access" },
-  { id: "ip", label: "04 · IP & Isolation" },
-  { id: "intake", label: "05 · Scope Intake" },
+  { id: "diagnostic", label: "01 · Android Diagnostic" },
+  { id: "pricing", label: "02 · Pricing Ladder" },
+  { id: "gate", label: "03 · Acceptance Gate" },
+  { id: "boundaries", label: "04 · Hardware & Access" },
+  { id: "ip", label: "05 · IP & Isolation" },
+  { id: "intake", label: "06 · Scope Intake" },
 ];
 ---
 <PortalLayout
   title="Pilots & Diagnostics — FreeSilicon"
-  description="Fixed-scope edge-silicon optimization diagnostics and 3-week pilots with countersigned hardware acceptance gates."
+  description="5-Day Android Silicon & Vulkan Diagnostic on Pixel 10/11 Tensor G5/G6 SME2 + PowerVR, plus fixed-scope pilots with countersigned hardware acceptance gates."
   activeRoute="pilots"
   toc={toc}
 >
@@ -26,6 +27,35 @@ const toc = [
       <a href="#intake" class="btn-primary">Start Diagnostic Scope</a>
       <a href="/FreeSilicon_Pilot_OnePager.pdf" class="btn-secondary">Download 1-Page Datasheet (PDF)</a>
       <a href="/" class="quiet-link">&#8592; Open Stack Overview</a>
+    </div>
+  </section>
+
+  <section class="sheet" id="diagnostic">
+    <div class="sec-head">
+      <h2>5-Day Android Silicon &amp; Vulkan Diagnostic</h2>
+      <span class="sec-sub">Entry offer for CTOs &amp; mobile runtime teams &middot; Pixel 10/11 Tensor G5/G6</span>
+    </div>
+    <div class="hw-grid">
+      <div class="hw-col">
+        <span class="hw-tag">Step 01 &middot; Target Workloads</span>
+        <h3>1&ndash;2 Real Models on Pixel 10/11</h3>
+        <p>Benchmark and optimize 1&ndash;2 of your production models on Tensor G5/G6 <strong>512-bit SME2</strong> (<span class="mono">FreeSched</span>) and <strong>PowerVR Volcanic Vulkan</strong> (<span class="mono">FreePVR</span>) inside unprivileged Android (<span class="mono">uid=2000</span>, <span class="mono">SELinux Enforcing</span>).</p>
+      </div>
+      <div class="hw-col">
+        <span class="hw-tag">Step 02 &middot; Deliverables</span>
+        <h3>Reproducible Before/After Receipts</h3>
+        <p>Cooled paired <span class="mono">tok/s</span> (prefill &amp; decode), peak RAM (<span class="mono">VmHWM</span>), exact parity checks, and PowerVR Flash Attention / driver crash diagnostics &mdash; shipped with replayable scripts and go/no-go attribution.</p>
+      </div>
+      <div class="hw-col">
+        <span class="hw-tag">Step 03 &middot; Path to Production</span>
+        <h3>6-Week SDK/Runtime Integration Pilot</h3>
+        <p>Clean exit after Day 5 with all receipts, or apply 100% of the <span class="mono">$5,000</span> diagnostic fee toward a <strong>3-week fixed-scope hardware pilot</strong> or <strong>6-week SDK/runtime integration pilot</strong> (<span class="mono">FreeSched</span> AARs / <span class="mono">FreePVR</span> ICD).</p>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:18px;">
+      <a href="mailto:agent@smokyproduct.co?subject=5-Day%20Android%20Silicon%20%26%20Vulkan%20Diagnostic" class="btn-primary">Book 5-Day Diagnostic</a>
+      <a href="#intake" class="btn-secondary">Copy Scope Email Template</a>
+      <a href="/FreeSilicon_Pilot_OnePager.pdf" class="quiet-link">1-Page Datasheet (PDF) &#8594;</a>
     </div>
   </section>
 
@@ -46,7 +76,7 @@ const toc = [
         <tr>
           <td class="r-lead">5-Day Diagnostic<small>Standard Entry</small></td>
           <td><strong class="mono">$5,000</strong> prepaid (Net 0)<br>100% credited to pilot (30 days)</td>
-          <td>1 target, 1 workload, 1 metric. Delivers reproducible baseline, bottleneck attribution, replay scripts, ranked fix plan, and go/no-go decision. Clean exit if infeasible.</td>
+          <td>Android Silicon &amp; Vulkan Diagnostic (1&ndash;2 real models on Pixel 10/11 Tensor G5/G6 SME2 + PowerVR) or 1 custom target/workload/metric. Delivers reproducible before/after tok/s, peak RAM, crash diagnostics, replay scripts, ranked fix plan, and go/no-go decision. Clean exit if infeasible.</td>
         </tr>
         <tr>
           <td class="r-lead">3-Week Pilot<small>1 concurrent slot</small></td>
@@ -61,7 +91,7 @@ const toc = [
       </tbody>
     </table>
     <p class="note">
-      <strong>Fast-track options when justified:</strong> <span class="mono">$2,500</span> prepaid 2-day triage (existing/remote access or traces; credited within 7 days, capped at $5k total pilot credit) &middot; <span class="mono">$12,500/wk</span> prepaid urgent unblock sprint (max 2 weeks, 1 named userspace blocker, best-effort, no guaranteed fix).
+      <strong>Fast-track &amp; integration options when justified:</strong> <span class="mono">$2,500</span> prepaid 2-day triage (existing/remote access or traces; credited within 7 days, capped at $5k total pilot credit) &middot; <span class="mono">$12,500/wk</span> prepaid urgent unblock sprint (max 2 weeks, 1 named userspace blocker, best-effort, no guaranteed fix). <strong>6-week SDK/runtime integration pilots</strong> follow the same 100% diagnostic credit and countersigned acceptance gate structure (quoted from diagnostic findings).
     </p>
   </section>
 

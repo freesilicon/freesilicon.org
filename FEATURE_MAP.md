@@ -4,7 +4,8 @@
 
 | Route | Source | Purpose |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Full-stack open silicon infrastructure overview (`00 · Thesis` – `07 · Pilots`, including Pixel 11 SME2 proof and Android stack) |
+| `/` | `src/pages/index.astro` | Evergreen full-stack open silicon infrastructure overview (`00 · Thesis` – `05 · Pilots`) + 1-line pointer to latest verified benchmark |
+| `/benchmarks/pixel-11-sme2` | `src/pages/benchmarks/pixel-11-sme2.astro` | Verified Pixel 11 Pro XL (Tensor G6 · 512-bit SME2) chart, 5-model table, methodology, and Android stack breakdown |
 | `/pilots` | `src/pages/pilots.astro` | 5-Day Android Silicon & Vulkan Diagnostic, fixed-scope 3-week & 6-week SDK/runtime integration pilots, acceptance gate, boundaries, IP/isolation, intake template |
 | `/FreeSilicon_Pilot_OnePager.pdf` | `public/FreeSilicon_Pilot_OnePager.pdf` | S4-aligned 1-page US Letter commercial datasheet |
 | `/404` | `src/pages/404.astro` | Styled 404 fallback linking back to `/` and `/pilots` |

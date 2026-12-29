@@ -779,6 +779,42 @@ h2 {
   text-decoration: none;
 }
 
+/* Compact Latest-Proof Strip on / */
+.bench-strip {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.bench-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bench-summary {
+  color: var(--muted);
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.bench-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* Pixel 11 Proof Figure & Leaderboard Table */
 .proof-figure {
   margin: 0 0 20px;
@@ -852,32 +888,6 @@ h2 {
 .delta-muted {
   color: var(--muted);
   font-weight: 500;
-}
-
-.proof-cta-bar {
-  margin-top: 18px;
-  padding: 16px 18px;
-  background: var(--tonal);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px 18px;
-}
-
-.proof-cta-copy h3 {
-  font-size: 14.5px;
-  margin: 0 0 4px;
-  color: var(--ink);
-}
-
-.proof-cta-copy p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-  max-width: 58ch;
 }
 
 .hw-tag {
@@ -1046,10 +1056,6 @@ footer {
     grid-column: 2;
     display: block;
     margin: 0;
-  }
-
-  .proof-cta-bar {
-    padding: 14px;
   }
 
   .code-strip pre {

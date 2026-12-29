@@ -1,0 +1,231 @@
+---
+import PortalLayout from "../../layouts/PortalLayout.astro";
+
+const toc = [
+  { id: "summary", label: "00 · Summary" },
+  { id: "results", label: "01 · Leaderboard" },
+  { id: "methodology", label: "02 · Methodology" },
+  { id: "android-stack", label: "03 · Android Stack" },
+  { id: "diagnostic", label: "04 · Run Your Models" },
+];
+---
+<PortalLayout
+  title="Pixel 11 Pro XL (Tensor G6 · 512-bit SME2) Benchmark — FreeSilicon"
+  description="Verified unprivileged Android benchmark comparing Stock llama.cpp against FreeSched-SME2 on Pixel 11 Pro XL (Tensor G6, 512-bit SME2): +56%–101% prefill, -30%–38% peak RAM, zero extra CLI flags."
+  activeRoute="benchmarks"
+  toc={toc}
+  ogImage="https://freesilicon.org/proof/pixel11-sme2-leaderboard-20261229.png"
+  twitterCard="summary_large_image"
+>
+  <section class="sheet" id="summary">
+    <div class="eyebrow">Verified Silicon Proof &middot; 2026-12-29 &middot; 40 Audited Slots &middot; 0 Discrepancies</div>
+    <h1>Pixel 11 Pro XL (Tensor G6 &middot; 512-bit SME2) benchmark.</h1>
+    <p class="lead">
+      Stock <span class="mono">llama.cpp</span> leaves Tensor G6&rsquo;s 512-bit ARM SME2 idle. Registering our Apache-2.0 FreeSched-SME2 backend at index 0 of <span class="mono">ggml::cpu::extra_buffer_type</span> delivers +56%&ndash;101% prefill throughput and cuts peak RAM by 30%&ndash;38% via safe <span class="mono">mmap</span> eviction &mdash; with zero extra CLI flags and no root.
+    </p>
+    <div class="actions">
+      <a href="#results" class="btn-primary">Leaderboard Results</a>
+      <a href="/pilots#diagnostic" class="btn-secondary">Book 5-Day Diagnostic</a>
+      <a href="/" class="quiet-link">&#8592; Open Stack Overview</a>
+    </div>
+  </section>
+
+  <section class="sheet" id="results">
+    <div class="sec-head">
+      <h2>Mobile Leaderboard Results</h2>
+      <span class="sec-sub">Stock llama.cpp vs. FreeSched-SME2 &middot; 0 discrepancies across 40 audited slots</span>
+    </div>
+    <figure class="proof-figure">
+      <img
+        src="/proof/pixel11-sme2-leaderboard-20261229.png"
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="async"
+        alt="Pixel 11 Pro XL Tensor G6 512-bit SME2 benchmark comparing Stock llama.cpp against FreeSched-SME2 prefill throughput (pp256) and peak memory (VmHWM) across LFM3-1.7B, Granite 4.2 8B, Granite 4.2 3B, Qwen3-4B-Instruct, and PocketCoder-13B-A3B MoE."
+      />
+      <figcaption class="proof-caption">
+        Unprivileged Android process (<span class="mono">uid=2000</span>, <span class="mono">SELinux Enforcing</span>, no root/<span class="mono">su</span>), USB-tethered cooled &lt;39&deg;C 2-block paired ABBA on Pixel 11 Pro XL (Tensor G6), identical <span class="mono">llama.cpp</span> CLI flags (<span class="mono">-t 4 -fa 1 --repack 1 -lm mmap</span>), <span class="mono">-lm none</span> verified <span class="mono">0.00 MiB</span> evicted.
+      </figcaption>
+    </figure>
+    <table class="data-table bench-table">
+      <thead>
+        <tr>
+          <th style="width:28%">Model</th>
+          <th class="b-num" style="width:18%">pp256 (t/s)</th>
+          <th class="b-num" style="width:18%">pp512 (t/s)</th>
+          <th class="b-num" style="width:18%">Decode (t/s)</th>
+          <th class="b-num" style="width:18%">Peak RAM (VmHWM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b-model">
+            <span class="b-rank">#1</span>Liquid AI LFM3-1.7B
+            <span class="b-sub">Q4_K_M &middot; 2/2 strict ABBA</span>
+          </td>
+          <td class="b-num" data-label="pp256">
+            <span class="b-val">167.2 &rarr; 261.4</span>
+            <span class="b-delta delta-pos">+56.4%</span>
+          </td>
+          <td class="b-num" data-label="pp512">
+            <span class="b-val">149.6 &rarr; 254.5</span>
+            <span class="b-delta delta-pos">+70.2%</span>
+          </td>
+          <td class="b-num" data-label="Decode">
+            <span class="b-val">32.5 &rarr; 30.6</span>
+            <span class="b-delta delta-muted">-5.9% (tg64)</span>
+          </td>
+          <td class="b-num" data-label="Peak RAM">
+            <span class="b-val">2.16 &rarr; 1.51 GiB</span>
+            <span class="b-delta delta-pos">-29.9%</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="b-model">
+            <span class="b-rank">#2</span>IBM Granite 4.2 8B
+            <span class="b-sub">Q4_K_M &middot; -n 32 &middot; exact greedy parity</span>
+          </td>
+          <td class="b-num" data-label="pp256">
+            <span class="b-val">24.8 &rarr; 49.8</span>
+            <span class="b-delta delta-pos">+101.2%</span>
+          </td>
+          <td class="b-num" data-label="pp512">
+            <span class="b-val">20.6 &rarr; 47.6</span>
+            <span class="b-delta delta-pos">+131.3%</span>
+          </td>
+          <td class="b-num" data-label="Decode">
+            <span class="b-val">2.95 &rarr; 5.59</span>
+            <span class="b-delta delta-pos">+89.6% (tg32)</span>
+          </td>
+          <td class="b-num" data-label="Peak RAM">
+            <span class="b-val">9.78 &rarr; 6.09 GiB</span>
+            <span class="b-delta delta-pos">-3.70 GiB / -37.8%</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="b-model">
+            <span class="b-rank">#3</span>IBM Granite 4.2 3B
+            <span class="b-sub">Q4_K_M &middot; 2/2 strict ABBA</span>
+          </td>
+          <td class="b-num" data-label="pp256">
+            <span class="b-val">71.1 &rarr; 119.3</span>
+            <span class="b-delta delta-pos">+67.7%</span>
+          </td>
+          <td class="b-num" data-label="pp512">
+            <span class="b-val">63.6 &rarr; 104.8</span>
+            <span class="b-delta delta-pos">+64.7%</span>
+          </td>
+          <td class="b-num" data-label="Decode">
+            <span class="b-val">16.0 &rarr; 14.8</span>
+            <span class="b-delta delta-muted">-8.0% (tg64)</span>
+          </td>
+          <td class="b-num" data-label="Peak RAM">
+            <span class="b-val">4.09 &rarr; 2.65 GiB</span>
+            <span class="b-delta delta-pos">-35.1%</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="b-model">
+            <span class="b-rank">#4</span>Qwen3-4B-Instruct
+            <span class="b-sub">Q4_K_M &middot; 2/2 strict ABBA</span>
+          </td>
+          <td class="b-num" data-label="pp256">
+            <span class="b-val">60.4 &rarr; 103.8</span>
+            <span class="b-delta delta-pos">+71.8%</span>
+          </td>
+          <td class="b-num" data-label="pp512">
+            <span class="b-val">54.4 &rarr; 87.4</span>
+            <span class="b-delta delta-pos">+60.5%</span>
+          </td>
+          <td class="b-num" data-label="Decode">
+            <span class="b-val">14.2 &rarr; 12.4</span>
+            <span class="b-delta delta-muted">-12.8% (tg64)</span>
+          </td>
+          <td class="b-num" data-label="Peak RAM">
+            <span class="b-val">4.82 &rarr; 3.16 GiB</span>
+            <span class="b-delta delta-pos">-34.4%</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="b-model">
+            <span class="b-rank">#5</span>PocketCoder-13B-A3B*
+            <span class="b-sub">Q4_0 MoE &middot; 8-slot stress &middot; exact parity &middot; 0 faults</span>
+          </td>
+          <td class="b-num" data-label="pp256">
+            <span class="b-val">21.2 &rarr; 35.6</span>
+            <span class="b-delta delta-pos">+68.1%*</span>
+          </td>
+          <td class="b-num" data-label="pp512">
+            <span class="b-val">12.9 &rarr; 34.1</span>
+            <span class="b-delta delta-pos">+164.2%*</span>
+          </td>
+          <td class="b-num" data-label="Decode">
+            <span class="b-val">5.68 &rarr; 2.99</span>
+            <span class="b-delta delta-muted">-47.4%* (tg64)</span>
+          </td>
+          <td class="b-num" data-label="Peak RAM">
+            <span class="b-val">11.97 &rarr; 7.76 GiB</span>
+            <span class="b-delta delta-pos">-4.21 GiB / -35.2%*</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">
+      <strong>Decode trade-off (1.7B&ndash;4B vs. 8B):</strong> On models that already fit comfortably in RAM, single-token (<span class="mono">M=1</span>) decode dips <span class="mono">-5.9%</span> to <span class="mono">-12.8%</span> vs. stock NEON+REPACK because outer-product tiles are not yet saturated. On <strong>Granite 4.2 8B</strong>, evicting duplicate read-only <span class="mono">mmap</span> pages cuts Peak RAM by <span class="mono">3.70 GiB (-37.8%)</span>, eliminating Android memory-pressure thrashing and raising <span class="mono">tg32</span> by <strong>+89.6%</strong> (<span class="mono">2.95 &rarr; 5.59 t/s</span>) with exact greedy parity.
+    </p>
+    <p class="note">
+      <strong>*PocketCoder-13B-A3B note:</strong> 8-slot stress check (<span class="mono">rc=0</span>, <span class="mono">0</span> crashes/faults, exact greedy parity); reported as 8-slot mean (<span class="mono">1/2</span> strict blocks due to Android logcat ring rollover on long <span class="mono">130&ndash;376s</span> runs, with late-slot zRAM decode thrashing on both arms). USB-tethered T1 burst (&lt;39&deg;C pre-slot); not an unplugged battery claim.
+    </p>
+  </section>
+
+  <section class="sheet" id="methodology">
+    <div class="sec-head">
+      <h2>Test Methodology &amp; Disclosure</h2>
+      <span class="sec-sub">Matched 2-block paired ABBA &middot; identical CLI flags</span>
+    </div>
+    <ul class="spec-ul">
+      <li><strong>Hardware &amp; privilege:</strong> Unprivileged Android process (<span class="mono">uid=2000</span>, <span class="mono">SELinux Enforcing</span>, no root/<span class="mono">su</span>), USB-tethered cooled &lt;39&deg;C pre-slot 2-block paired ABBA on Pixel 11 Pro XL (Tensor G6, 512-bit SME2); 8 slots per model (40 audited slots total, 0 arithmetic discrepancies). Not a Play Store APK or unplugged battery claim.</li>
+      <li><strong>Identical CLI flags:</strong> <span class="mono">-ngl 0 -t 4 -fa 1 --repack 1 -lm mmap -p 256,512 -n 64 -r 1</span> across both Stock <span class="mono">llama.cpp</span> and FreeSched-SME2 (<span class="mono">Granite 4.2 8B</span> ran matched <span class="mono">-n 32</span> across both arms).</li>
+      <li><strong>Non-<span class="mono">mmap</span> safety (<span class="mono">-lm none</span>):</strong> Clean read-only <span class="mono">mmap</span> weight pages are evicted via <span class="mono">madvise(MADV_DONTNEED)</span> after SME2 packing; <span class="mono">-lm none</span> verified <span class="mono">0.00 MiB</span> evicted across all 5 models with 0 fallbacks.</li>
+      <li><strong>Greedy parity (<span class="mono">--temp 0 --seed 42 -n 48</span>):</strong> Byte-for-byte exact match on <span class="mono">Granite 4.2 8B</span> and <span class="mono">PocketCoder-13B-A3B</span>; coherent FP16-FMOPA vs. FP32-NEON tie-break divergences with zero NaN or corruption on 1.7B&ndash;4B models.</li>
+    </ul>
+  </section>
+
+  <section class="sheet" id="android-stack">
+    <div class="sec-head">
+      <h2>Android Stack &amp; Pixel 10/11 Proof</h2>
+      <span class="sec-sub">FreeSched Workbench &middot; FreePVR Volcanic &middot; FreeTPU SouthBound</span>
+    </div>
+    <div class="hw-grid">
+      <div class="hw-col">
+        <span class="hw-tag">Apache-2.0 &middot; APK &amp; 16 KiB AARs</span>
+        <h3>FreeSched Workbench <span class="mono" style="font-size:12px;color:var(--muted);font-weight:400;">v0.1.0</span></h3>
+        <p>Reference Android app and 16 KiB-aligned AARs in <span class="mono">freesilicon/freesched</span> &mdash; sequential CPU / FreeSched SME2 / FreePVR vs. Stock ImgTec comparisons with redacted <span class="mono">freesched.bench.v1</span> JSON receipts. <span class="mono">v0.1.0</span> APK release landing early Jan 2027.</p>
+        <p><a href="https://github.com/freesilicon/freesched">Repo</a> &middot; <a href="https://github.com/freesilicon/freesched/tree/main/android">Android SDK</a> &middot; <a href="https://github.com/freesilicon/freesched/releases">Releases</a></p>
+      </div>
+      <div class="hw-col">
+        <span class="hw-tag">MIT &middot; 9 MB Vulkan ICD</span>
+        <h3>FreePVR Volcanic</h3>
+        <p>Drop-in <span class="mono">9 MB</span> 16 KiB-aligned Android Vulkan ICD in <span class="mono">freesilicon/mesa</span>. Fixes Stock Pixel 10/11 PowerVR Flash Attention <span class="mono">SIGABRT</span> and corrupt output, beats Stock ImgTec <span class="mono">+6.7%</span> decode end-to-end on <span class="mono">hako</span>, and ships flat <span class="mono">L-02</span> notices.</p>
+        <p><a href="https://github.com/freesilicon/mesa/releases">Mesa Releases</a> &middot; <a href="https://github.com/freesilicon/freepvr/tree/main/proof">FreePVR Proof</a></p>
+      </div>
+      <div class="hw-col">
+        <span class="hw-tag">Apache-2.0 &middot; Unprivileged EdgeTPU</span>
+        <h3>FreeTPU SouthBound</h3>
+        <p>Unprivileged (<span class="mono">uid=2000</span>, <span class="mono">SELinux Enforcing</span>) Tensor G6 EdgeTPU matmul via LiteRT SouthBound in <span class="mono">freesilicon/freetpu</span> &mdash; no root required and zero proprietary runtime <span class="mono">.so</span> lock-in.</p>
+        <p><a href="https://github.com/freesilicon/freetpu">freesilicon/freetpu</a> &middot; <a href="https://github.com/freesilicon/freetpu/tree/main/proof">Proof packets</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="diagnostic">
+    <div class="pilots-row">
+      <div>
+        <h3>5-Day Android Silicon &amp; Vulkan Diagnostic</h3>
+        <p>Benchmark and optimize 1&ndash;2 of your real models on Pixel 10/11 Tensor G5/G6 SME2 + PowerVR with reproducible before/after tok/s, peak RAM, and crash diagnostics &rarr; 3-week fixed-scope or 6-week SDK/runtime integration pilot. Capacity capped at 1 concurrent pilot slot.</p>
+      </div>
+      <a href="/pilots#diagnostic" class="pilot-cta">Book 5-Day Diagnostic (/pilots) &#8594;</a>
+    </div>
+  </section>
+</PortalLayout>

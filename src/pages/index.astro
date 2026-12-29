@@ -27,6 +27,11 @@ const toc = [
       <a href="https://github.com/freesilicon/.github/blob/main/VISION.md" class="btn-secondary">Read Vision</a>
       <a href="/pilots" class="quiet-link">Commercial Pilots &#8594;</a>
     </div>
+    <div class="bench-strip">
+      <span class="bench-kicker">Verified &middot; Dec 2026</span>
+      <span class="bench-summary">Pixel 11 Pro XL (Tensor G6 512-bit SME2): +56%&ndash;101% prefill, -30%&ndash;38% peak RAM, zero extra <span class="mono">llama.cpp</span> flags.</span>
+      <a href="/benchmarks/pixel-11-sme2" class="bench-link">Read benchmark &#8594;</a>
+    </div>
   </section>
 
   <section class="sheet" id="architecture">
@@ -146,8 +151,8 @@ const toc = [
     <div class="hw-grid">
       <div class="hw-col">
         <h3>Google Tensor G5 / G6</h3>
-        <p>On Pixel devices, <a href="https://github.com/freesilicon/mesa/tree/main/docs/freepvr">Mesa</a> targets PowerVR Volcanic GPUs for Vulkan graphics and compute. FreeTPU runs inference directly on the EdgeTPU.</p>
-        <p>Proof packets: <a href="https://github.com/freesilicon/freepvr/tree/main/proof">FreePVR</a> &middot; <a href="https://github.com/freesilicon/freetpu/tree/main/proof">FreeTPU</a></p>
+        <p>On Pixel 10/11, <span class="mono">FreeSched Workbench</span> (<span class="mono">v0.1.0</span> preview), the <span class="mono">9 MB</span> <span class="mono">FreePVR</span> Volcanic Vulkan ICD, and <span class="mono">FreeTPU SouthBound</span> run unprivileged without vendor runtime lock-in.</p>
+        <p><a href="/benchmarks/pixel-11-sme2">Pixel 11 SME2 benchmark</a> &middot; <a href="https://github.com/freesilicon/freepvr/tree/main/proof">FreePVR</a> &middot; <a href="https://github.com/freesilicon/freetpu/tree/main/proof">FreeTPU</a></p>
       </div>
       <div class="hw-col">
         <h3>Qualcomm Snapdragon</h3>
@@ -204,10 +209,10 @@ make verify</code></pre>
   <section class="sheet" id="pilots">
     <div class="pilots-row">
       <div>
-        <h3>Commercial Diagnostics &amp; Fixed-Scope Pilots</h3>
-        <p>For OEM, robotics, and edge-AI teams needing reproducible silicon baselines or userspace optimization on specific target hardware. Capacity capped at 1 concurrent pilot slot.</p>
+        <h3>5-Day Android Silicon Diagnostic &amp; Commercial Pilots</h3>
+        <p>Benchmark and optimize 1&ndash;2 of your real models on Pixel 10/11 Tensor G5/G6 SME2 + PowerVR with reproducible before/after tok/s, peak RAM, and crash diagnostics &rarr; 3-week fixed-scope or 6-week SDK/runtime integration pilot. Capacity capped at 1 concurrent pilot slot.</p>
       </div>
-      <a href="/pilots" class="pilot-cta">View Pilot Terms (/pilots) &#8594;</a>
+      <a href="/pilots#diagnostic" class="pilot-cta">Book 5-Day Diagnostic (/pilots) &#8594;</a>
     </div>
   </section>
 </PortalLayout>

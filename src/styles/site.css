@@ -38,6 +38,20 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+.skip-link {
+  position: fixed;
+  z-index: 40;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: var(--sheet);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 /* Top Bar (site-level only — deduplicated from left rail) */
 .topbar {
   background: var(--sheet);

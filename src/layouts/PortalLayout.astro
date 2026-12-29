@@ -27,7 +27,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href="/brand/freesilicon-mark-512.png" />
+    <link rel="icon" type="image/png" href="/brand/freesilicon-mark-64.png" />
     <link rel="apple-touch-icon" href="/brand/freesilicon-mark-512.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -35,23 +35,15 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="https://freesilicon.org/brand/freesilicon-mark-1024.png" />
     <meta name="twitter:card" content="summary" />
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem("fs-theme");
-          if (saved === "light" || saved === "dark" || saved === "system") {
-            document.documentElement.setAttribute("data-theme", saved);
-          }
-        } catch {}
-      })();
-    </script>
+    <script is:inline src="/theme.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="topbar-in">
         <a href="/" class="brand-lockup" data-brand-slot="site-logo">
           <img
-            src="/brand/freesilicon-mark.png"
+            src="/brand/freesilicon-mark-64.png"
             alt=""
             width="24"
             height="24"
@@ -123,7 +115,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
         </div>
       </aside>
 
-      <main>
+      <main id="main" tabindex="-1">
         <slot />
       </main>
     </div>
@@ -139,13 +131,13 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
       </div>
     </footer>
 
-    <script is:inline>
+    <script>
       (() => {
         // Theme switcher (system -> light -> dark -> system)
-        const labels = { system: "Auto", light: "Light", dark: "Dark" };
+        const labels: Record<string, string> = { system: "Auto", light: "Light", dark: "Dark" };
         const order = ["system", "light", "dark"];
         const btn = document.getElementById("theme-toggle");
-        function applyTheme(next) {
+        function applyTheme(next: string) {
           document.documentElement.setAttribute("data-theme", next);
           if (btn) {
             btn.textContent = "Theme: " + labels[next];
@@ -155,7 +147,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
             );
           }
         }
-        const cur = document.documentElement.getAttribute("data-theme");
+        const cur = document.documentElement.dataset.theme || "system";
         applyTheme(order.includes(cur) ? cur : "system");
         if (btn) {
           btn.addEventListener("click", () => {
@@ -173,23 +165,29 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
         const drawer = document.getElementById("mob-toc-drawer");
         const chev = document.getElementById("mob-toc-chev");
         const curLabel = document.getElementById("mob-toc-cur");
-        function setDrawer(open) {
+        function setDrawer(open: boolean) {
           if (!drawer || !toggle || !chev) return;
           drawer.hidden = !open;
           toggle.setAttribute("aria-expanded", String(open));
-          chev.innerHTML = open ? "&#9652;" : "&#9662;";
+          chev.textContent = open ? "▴" : "▾";
         }
         if (toggle && drawer) {
-          toggle.addEventListener("click", () => setDrawer(drawer.hidden));
+          toggle.addEventListener("click", () => setDrawer(Boolean(drawer.hidden)));
           drawer.querySelectorAll("a[data-toc-link]").forEach((a) => {
             a.addEventListener("click", () => setDrawer(false));
+          });
+          document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !drawer.hidden) {
+              setDrawer(false);
+              toggle.focus();
+            }
           });
         }
 
         // Scroll-spy active section tracking across desktop rail & mobile bar
         const sections = Array.from(document.querySelectorAll("main > section[id]"));
         const tocLinks = Array.from(document.querySelectorAll("a[data-toc-link]"));
-        function setActive(id) {
+        function setActive(id: string) {
           tocLinks.forEach((a) => {
             const match = a.getAttribute("data-toc-link") === id;
             a.classList.toggle("active", match);
@@ -211,23 +209,31 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://freesili
           sections.forEach((s) => obs.observe(s));
         }
 
-        // C1 copy buttons
+        // Only the latest clipboard request for each button owns its feedback.
         document.querySelectorAll("[data-copy-target]").forEach((copyBtn) => {
+          const original = copyBtn.textContent;
+          let reqId = 0;
+          let resetTimer: number | undefined;
+          copyBtn.setAttribute("aria-live", "polite");
           copyBtn.addEventListener("click", async () => {
-            const targetId = copyBtn.getAttribute("data-copy-target");
-            const el = targetId ? document.getElementById(targetId) : null;
-            if (!el) return;
-            const raw = (el.textContent || "").trim();
-            const original = copyBtn.textContent;
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(raw);
+            const id = ++reqId;
+            window.clearTimeout(resetTimer);
+            copyBtn.textContent = original;
+            const target = document.getElementById(copyBtn.getAttribute("data-copy-target") || "");
+            let message = "Copy failed";
+            if (target?.textContent) {
+              try {
+                await navigator.clipboard.writeText(target.textContent.trim());
+                message = "Copied";
+              } catch {
+                // Clipboard access may be unavailable or denied.
               }
-            } catch {}
-            copyBtn.textContent = "Copied";
-            setTimeout(() => {
+            }
+            if (id !== reqId) return;
+            copyBtn.textContent = message;
+            resetTimer = window.setTimeout(() => {
               copyBtn.textContent = original;
-            }, 1600);
+            }, 2000);
           });
         });
       })();

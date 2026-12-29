@@ -83,7 +83,7 @@ const toc = [
   <section class="sheet" id="repositories">
     <div class="sec-head">
       <h2>Public Repositories</h2>
-      <span class="sec-sub">Six open-source repositories · zero proprietary blobs</span>
+      <span class="sec-sub">Open-source repositories · zero proprietary blobs</span>
     </div>
     <table class="data-table">
       <thead>
@@ -99,7 +99,7 @@ const toc = [
           <td class="r-name"><a href="https://github.com/freesilicon/freesched">freesilicon/freesched</a></td>
           <td class="r-layer r-meta">Scheduler</td>
           <td class="r-lic r-meta">Apache-2.0</td>
-          <td>Cross-vendor C11 zero-copy <span class="mono">DMA-BUF</span>/<span class="mono">AHardwareBuffer</span> runtime &amp; <span class="mono">ggml</span> scheduler across Google Tensor and Qualcomm Snapdragon; Play-compliant 16 KiB-aligned Android AAR (<span class="mono">#71</span>).</td>
+          <td>Cross-vendor C11 zero-copy <span class="mono">DMA-BUF</span>/<span class="mono">AHardwareBuffer</span> runtime &amp; <span class="mono">ggml</span> scheduler across Google Tensor and Qualcomm Snapdragon. See <a href="https://github.com/freesilicon/freesched/releases">FreeSched releases</a> for Android AARs targeting 16 KiB pages.</td>
         </tr>
         <tr>
           <td class="r-name"><a href="https://github.com/freesilicon/mesa">freesilicon/mesa</a></td>
@@ -117,7 +117,7 @@ const toc = [
           <td class="r-name"><a href="https://github.com/freesilicon/freetpu">freesilicon/freetpu</a></td>
           <td class="r-layer r-meta">EdgeTPU</td>
           <td class="r-lic r-meta">Apache-2.0</td>
-          <td>Bare-metal EdgeTPU C11/C++17 runtime (<span class="mono">libopenbuenos</span>), FreeTile VLIW synthesizer, ISA specs, and <span class="mono">llama.cpp</span> <span class="mono">EDGETPU</span> backend (<span class="mono">RFC #33715</span>).</td>
+          <td>Bare-metal EdgeTPU C11/C++17 runtime (<span class="mono">libfreetpu</span>), FreeTile VLIW synthesizer, ISA specs, and <span class="mono">llama.cpp</span> <span class="mono">EDGETPU</span> backend.</td>
         </tr>
         <tr>
           <td class="r-name"><a href="https://github.com/freesilicon/freetpu-cloud">freesilicon/freetpu-cloud</a></td>
@@ -140,24 +140,24 @@ const toc = [
 
   <section class="sheet" id="hardware">
     <div class="sec-head">
-      <h2>Current Hardware Support &amp; Verified Receipts</h2>
-      <span class="sec-sub">Living targets brought up today · growing over time</span>
+      <h2>Hardware &amp; Verification</h2>
+      <span class="sec-sub">See each project’s releases and proof packets for measurements and test conditions.</span>
     </div>
     <div class="hw-grid">
       <div class="hw-col">
         <h3>Google Tensor G5 / G6</h3>
-        <p>Pixel 10 &amp; Pixel 11 unrooted and mainline Linux bring-up across PowerVR Volcanic and direct EdgeTPU execution.</p>
-        <p class="mono">FreePVR: 2.59&times; indirect draws (5.12 vs 13.25 ms, mesa#83), 1.93&times; opaque LESS (#86), 1.53&times; K16 3D (#77), 0 faults. Pixel 10: 15.12 t/s llama.cpp Vulkan decode. FreeTPU: 1,200/1,200 W8A16 pass (58.66 GOPS, 0 CPU fallbacks, freetpu#75).</p>
+        <p>On Pixel devices, <a href="https://github.com/freesilicon/mesa/tree/main/docs/freepvr">Mesa</a> targets PowerVR Volcanic GPUs for Vulkan graphics and compute. FreeTPU runs inference directly on the EdgeTPU.</p>
+        <p>Proof packets: <a href="https://github.com/freesilicon/freepvr/tree/main/proof">FreePVR</a> &middot; <a href="https://github.com/freesilicon/freetpu/tree/main/proof">FreeTPU</a></p>
       </div>
       <div class="hw-col">
         <h3>Qualcomm Snapdragon</h3>
-        <p>Snapdragon 8 Elite Gen 5, IQ-9075, and VENTUNO Q zero-copy Adreno &harr; Hexagon HMX execution without QNN/QAIRT.</p>
-        <p class="mono">8 Elite Gen 5 (uid=2000): 1,170 FPS / 23.19 TFLOPS FP16 HMX, 112&times; less DSP copy. IQ-9075 &amp; VENTUNO Q: 163 FPS 3-arm heterogeneous VLA / 11.95 TFLOPS Dual-HTP (freesilicon/freesched).</p>
+        <p>FreeSched coordinates work across Adreno GPUs and Hexagon HMX accelerators. Both access shared buffers without a host copy or a dependency on QNN or QAIRT.</p>
+        <p><a href="https://github.com/freesilicon/freesched/releases">FreeSched releases</a> &middot; <a href="https://github.com/freesilicon/freesched/tree/main/proof">Proof packets</a></p>
       </div>
       <div class="hw-col">
         <h3>Cloud TPU Slices</h3>
-        <p>Clean-room bare-metal VFIO runtime, PJRT/StableHLO inference overlay, telemetry, and container passthrough.</p>
-        <p class="mono">v5e / v6e / tpu7x: libopentpu, ggml-cloudtpu, Prometheus tpu-exporter, CNCF CDI v0.6.0, serving router (freesilicon/freetpu-cloud).</p>
+        <p>FreeTPU Cloud uses VFIO for direct access to TPU slices. It supports PJRT and StableHLO inference, Prometheus telemetry, and device passthrough to containers.</p>
+        <p><a href="https://github.com/freesilicon/freetpu-cloud">FreeTPU Cloud</a> &middot; <a href="https://github.com/freesilicon/freetpu-cloud/tree/main/proof">Proof packets</a></p>
       </div>
     </div>
     <p class="note">
@@ -185,7 +185,7 @@ const toc = [
       </div>
       <div class="pillar">
         <strong>Silicon-Verified Receipts</strong>
-        <span>Headline benchmarks link directly to reproducible proofs and fault-free hardware runs.</span>
+        <span>Public proof packets document the hardware, test conditions, and measured results.</span>
       </div>
     </div>
 

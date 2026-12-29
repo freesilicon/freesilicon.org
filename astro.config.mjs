@@ -7,5 +7,7 @@ export default defineConfig({
   build: {
     format: "directory",
   },
+  // Keep even small script bundles external for script-src 'self'.
+  vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 });
